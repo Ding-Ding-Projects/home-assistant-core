@@ -35,6 +35,7 @@ from homeassistant.exceptions import (
 )
 from homeassistant.loader import async_get_application_credentials
 from homeassistant.util.hass_dict import HassKey
+from homeassistant.util.md3_page import render_md3_page
 
 from . import http
 from .aiohttp_client import async_get_clientsession
@@ -723,7 +724,11 @@ class OAuth2AuthorizeCallbackView(http.HomeAssistantView):
         _LOGGER.debug("Resumed OAuth configuration flow")
         return web.Response(
             headers={"content-type": "text/html"},
-            text="<script>window.close()</script>",
+            text=render_md3_page(
+                "Authorization completed",
+                "You can close this window and return to Home Assistant.",
+                autoclose=True,
+            ),
         )
 
 
