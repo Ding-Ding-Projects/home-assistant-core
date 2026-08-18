@@ -35,6 +35,7 @@ from homeassistant.const import (
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv, discovery_flow, http
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.util.md3_page import render_md3_page
 
 from .const import (
     AUTH_CALLBACK_NAME,
@@ -461,5 +462,9 @@ class PlexAuthorizationCallbackView(HomeAssistantView):
 
         return web_response.Response(
             headers={"content-type": "text/html"},
-            text="<script>window.close()</script>Success! This window can be closed",
+            text=render_md3_page(
+                "Success!",
+                "This window can be closed.",
+                autoclose=True,
+            ),
         )
