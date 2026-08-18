@@ -1,0 +1,11 @@
+{
+  "domain": "uh",
+  "name": "UH Status Hub",
+  "codeowners": [],
+  "dependencies": ["http"],
+  "documentation": "https://www.home-assistant.io/integrations/uh",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "quality_scale": "bronze",
+  "requirements": []
+}

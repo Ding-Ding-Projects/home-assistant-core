@@ -1,0 +1,20 @@
+"""Constants for the UH Status Hub integration."""
+
+DOMAIN = "uh"
+
+STORAGE_KEY = "uh"
+STORAGE_VERSION = 1
+
+SESSION_COOKIE = "uh_session"
+SESSION_TTL = 30 * 24 * 3600
+CHALLENGE_TTL = 300
+INVITE_TTL = 24 * 3600
+
+INBOX_POLL_SECONDS = 20
+
+DATA_HUB = "uh_hub"
+
+DELETE_CONFIRM_TEMPLATE = "DELETE {session_id} PERMANENTLY"
+
+ALG_ES256 = -7
+ALG_RS256 = -257
